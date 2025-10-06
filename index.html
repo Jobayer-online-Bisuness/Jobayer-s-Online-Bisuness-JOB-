@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Online Business — Shop</title>
+  <meta name="description" content="Simple single-file online business landing + small shop. Replace images/text to customize." />
+
+  <!-- Tailwind via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Small custom styles */
+    .glass { background: rgba(255,255,255,0.7); backdrop-filter: blur(6px); }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+  <!-- NAV -->
+  <header class="bg-white shadow-sm sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-600 to-pink-500 flex items-center justify-center text-white font-bold">OB</div>
+        <div>
+          <div class="font-semibold">Your Business</div>
+          <div class="text-xs text-gray-500">Quality | Trust | Fast</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#products" class="hover:text-indigo-600">Products</a>
+        <a href="#about" class="hover:text-indigo-600">About</a>
+        <a href="#contact" class="hover:text-indigo-600">Contact</a>
+        <button id="cartBtn" class="relative inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-200 hover:bg-gray-100">
+          Cart <span id="cartCount" class="ml-1 inline-block w-6 h-6 text-xs bg-indigo-600 text-white rounded-full text-center">0</span>
+        </button>
+      </nav>
+
+      <div class="md:hidden">
+        <button id="mobileMenuBtn" class="p-2 rounded-md border">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main class="max-w-6xl mx-auto px-5 py-12">
+    <section class="grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <h1 class="text-3xl md:text-4xl font-extrabold leading-tight">Start selling online today
+          <span class="text-indigo-600">— simple, modern, secure</span>
+        </h1>
+        <p class="mt-4 text-gray-600">Beautiful product pages, easy checkout (demo), and a responsive design that looks great on phone and desktop. Customize images and product details — you're ready to launch.</p>
+        <div class="mt-6 flex gap-3">
+          <a href="#products" class="inline-block px-5 py-3 bg-indigo-600 text-white rounded-lg shadow hover:opacity-95">Browse Products</a>
+          <a href="#contact" class="inline-block px-5 py-3 border rounded-lg">Contact Us</a>
+        </div>
+
+        <div class="mt-8 grid grid-cols-2 gap-4 text-sm text-gray-600">
+          <div class="flex items-start gap-3">
+            <div class="w-3 h-3 bg-green-400 rounded-full mt-2"></div>
+            <div>
+              <div class="font-medium">Fast Shipping</div>
+              <div>Same-week dispatch from our store.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-3 h-3 bg-yellow-400 rounded-full mt-2"></div>
+            <div>
+              <div class="font-medium">Secure Payments</div>
+              <div>Integrate Stripe/PayPal when ready.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="rounded-2xl overflow-hidden shadow-lg">
+          <img alt="hero product" src="https://images.unsplash.com/photo-1606813902874-6c9b8a6b0f7a?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" class="w-full h-64 object-cover">
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" class="mt-14">
+      <div class="flex items-center justify-between">
+        <h2 class="text-2xl font-semibold">Featured Products</h2>
+        <div class="text-sm text-gray-500">Showing 3 products — replace with your catalog</div>
+      </div>
+
+      <div id="productGrid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- product cards rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="mt-16 bg-white rounded-2xl p-6 shadow-sm glass">
+      <h3 class="text-xl font-semibold">About Your Business</h3>
+      <p class="mt-3 text-gray-600">Write a short story about your business, why customers should choose you, your values and shipping/return policy. Keep it concise and customer-focused.</p>
+      <ul class="mt-4 grid sm:grid-cols-2 gap-3 text-sm text-gray-700">
+        <li>• 100% quality guarantee</li>
+        <li>• Local support team</li>
+        <li>• Easy returns within 14 days</li>
+        <li>• Bulk order discounts</li>
+      </ul>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="mt-16">
+      <div class="grid md:grid-cols-2 gap-8 items-start">
+        <div>
+          <h3 class="text-xl font-semibold">Get in touch</h3>
+          <p class="mt-2 text-gray-600">Have questions? Fill the form or email us directly at <a href="mailto:hello@yourbusiness.com" class="text-indigo-600">hello@yourbusiness.com</a>.</p>
+
+          <form id="contactForm" class="mt-4 space-y-3 max-w-md">
+            <input required name="name" placeholder="Your name" class="w-full p-3 border rounded-lg" />
+            <input required name="email" type="email" placeholder="Email" class="w-full p-3 border rounded-lg" />
+            <textarea required name="message" placeholder="Message" rows="4" class="w-full p-3 border rounded-lg"></textarea>
+            <button class="px-4 py-3 bg-indigo-600 text-white rounded-lg">Send</button>
+          </form>
+        </div>
+
+        <div>
+          <h4 class="font-semibold">Business Info</h4>
+          <p class="text-gray-600 mt-2">Address: 123 Market Road, Your City</p>
+          <p class="text-gray-600 mt-1">Phone: +880 1XX-XXXXXXX</p>
+          <div class="mt-4">
+            <iframe class="w-full h-48 rounded-lg border" src="https://maps.google.com/maps?q=Dhaka&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mt-16 py-8 text-center text-sm text-gray-600">
+      © <span id="year"></span> Your Business — Built with care. | <a href="#" class="underline">Privacy</a>
+    </footer>
+  </main>
+
+  <!-- MOBILE MENU (hidden by default) -->
+  <div id="mobileMenu" class="fixed inset-0 z-50 bg-black bg-opacity-40 hidden">
+    <div class="bg-white w-64 h-full p-5 shadow-lg">
+      <button id="closeMobile" class="mb-4">Close ✕</button>
+      <nav class="flex flex-col gap-3">
+        <a href="#products" class="py-2">Products</a>
+        <a href="#about" class="py-2">About</a>
+        <a href="#contact" class="py-2">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div id="cartDrawer" class="fixed right-0 top-0 h-full w-96 bg-white shadow-lg transform translate-x-full transition-transform z-50">
+    <div class="p-5 flex items-center justify-between border-b">
+      <div class="font-semibold">Your Cart</div>
+      <button id="closeCart">Close</button>
+    </div>
+    <div id="cartItems" class="p-5 space-y-4 overflow-auto h-[70%]"></div>
+    <div class="p-5 border-t">
+      <div class="flex items-center justify-between mb-4">
+        <div class="font-medium">Total</div>
+        <div id="cartTotal" class="font-bold">$0.00</div>
+      </div>
+      <button id="checkoutBtn" class="w-full py-3 bg-green-600 text-white rounded-lg">Checkout (Demo)</button>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Sample product catalog ----------
+    const products = [
+      { id: 'p1', title: 'Classic Leather Wallet', price: 24.99, img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder' },
+      { id: 'p2', title: 'Minimal Wristwatch', price: 79.00, img: 'https://images.unsplash.com/photo-1518544800808-6f3c7f5c1b0a?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder' },
+      { id: 'p3', title: 'Noise-Cancelling Headphones', price: 129.50, img: 'https://images.unsplash.com/photo-1518444027156-6c5c76d7f8d0?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder' }
+    ];
+
+    // DOM refs
+    const grid = document.getElementById('productGrid');
+    const cartBtn = document.getElementById('cartBtn');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const closeCart = document.getElementById('closeCart');
+    const cartItemsEl = document.getElementById('cartItems');
+    const cartCount = document.getElementById('cartCount');
+    const cartTotalEl = document.getElementById('cartTotal');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+
+    // Cart in memory (and localStorage)
+    let cart = JSON.parse(localStorage.getItem('ob_cart')||'{}');
+
+    function saveCart(){ localStorage.setItem('ob_cart', JSON.stringify(cart)); }
+
+    function formatPrice(n){ return '$' + n.toFixed(2); }
+
+    function renderProducts(){
+      grid.innerHTML = '';
+      products.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-xl shadow p-4';
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.title}" class="w-full h-48 object-cover rounded-lg">
+          <div class="mt-3 flex items-start justify-between gap-3">
+            <div>
+              <div class="font-semibold">${p.title}</div>
+              <div class="text-sm text-gray-500 mt-1">High quality — ready to ship</div>
+            </div>
+            <div class="text-right">
+              <div class="font-bold">${formatPrice(p.price)}</div>
+              <button data-id="${p.id}" class="mt-3 px-3 py-2 bg-indigo-600 text-white rounded-lg add-to-cart">Add</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      // attach listeners
+      document.querySelectorAll('.add-to-cart').forEach(btn => {
+        btn.addEventListener('click', e => {
+          const id = e.currentTarget.dataset.id;
+          addToCart(id);
+        });
+      });
+    }
+
+    function addToCart(id){
+      const p = products.find(x=>x.id===id);
+      if(!p) return;
+      cart[id] = (cart[id]||0) + 1;
+      saveCart();
+      updateCartUI();
+    }
+
+    function removeFromCart(id){
+      delete cart[id];
+      saveCart();
+      updateCartUI();
+    }
+
+    function updateCartUI(){
+      // count
+      const totalCount = Object.values(cart).reduce((a,b)=>a+b,0);
+      cartCount.textContent = totalCount;
+
+      // items list
+      cartItemsEl.innerHTML = '';
+      let total = 0;
+      for(const [id, qty] of Object.entries(cart)){
+        const p = products.find(x=>x.id===id);
+        if(!p) continue;
+        const line = document.createElement('div');
+        line.className = 'flex items-center gap-3';
+        const lineTotal = p.price * qty;
+        total += lineTotal;
+        line.innerHTML = `
+          <img src="${p.img}" class="w-16 h-16 object-cover rounded-lg">
+          <div class="flex-1">
+            <div class="font-medium">${p.title}</div>
+            <div class="text-sm text-gray-500">${qty} × ${formatPrice(p.price)}</div>
+          </div>
+          <div class="text-right">
+            <div class="font-semibold">${formatPrice(lineTotal)}</div>
+            <button data-id="${id}" class="text-sm mt-2 text-red-500 remove-item">Remove</button>
+          </div>
+        `;
+        cartItemsEl.appendChild(line);
+      }
+      cartTotalEl.textContent = formatPrice(total);
+
+      // attach remove handlers
+      document.querySelectorAll('.remove-item').forEach(btn=>{
+        btn.addEventListener('click', e=>{ removeFromCart(e.currentTarget.dataset.id); });
+      });
+    }
+
+    // initial render
+    renderProducts();
+    updateCartUI();
+
+    // open/close cart
+    cartBtn.addEventListener('click', ()=>{
+      cartDrawer.style.transform = 'translateX(0)';
+    });
+    closeCart.addEventListener('click', ()=>{ cartDrawer.style.transform = 'translateX(100%)'; });
+
+    checkoutBtn.addEventListener('click', ()=>{
+      // Demo checkout — replace with payment gateway integration
+      if(Object.keys(cart).length === 0){ alert('Your cart is empty.'); return; }
+      alert('Demo checkout: implement Stripe/PayPal integration for real payments.');
+    });
+
+    // mobile menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const closeMobile = document.getElementById('closeMobile');
+    mobileMenuBtn.addEventListener('click', ()=> mobileMenu.classList.remove('hidden'));
+    closeMobile.addEventListener('click', ()=> mobileMenu.classList.add('hidden'));
+
+    // contact form
+    document.getElementById('contactForm').addEventListener('submit', e=>{
+      e.preventDefault();
+      const data = new FormData(e.target);
+      // simple demo: open mail client with form contents
+      const subject = encodeURIComponent('Contact from website: ' + data.get('name'));
+      const body = encodeURIComponent('Name: '+data.get('name')+'\nEmail: '+data.get('email')+'\n\n'+data.get('message'));
+      window.location.href = `mailto:hello@yourbusiness.com?subject=${subject}&body=${body}`;
+    });
+
+    // small helpers
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+  </script>
+</body>
+</html>
